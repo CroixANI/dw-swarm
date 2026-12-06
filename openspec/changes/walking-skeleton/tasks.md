@@ -1,7 +1,7 @@
 ## 1. Solution scaffold and CI (#7)
 
-- [ ] 1.1 Create the .NET 10 solution with `Dws.Cli`, `Dws.Core` and `Dws.Tests`, `global.json` and shared build props
-- [ ] 1.2 Add a GitHub Actions workflow that builds and tests on ubuntu, macos and windows
+- [x] 1.1 Create the .NET 10 solution with `Dws.Cli`, `Dws.Core` and `Dws.Tests`, `global.json` and shared build props
+- [x] 1.2 Add a GitHub Actions workflow that builds and tests on ubuntu, macos and windows
 
 ## 2. Process runner (#8)
 
