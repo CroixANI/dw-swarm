@@ -4,7 +4,7 @@ Rules for coding agents and humans working in this repository. See README.md for
 
 ## Language
 
-Everything that goes into git is in English: code, comments, commit messages, PR and issue text, OpenSpec files, this file. Keep it short and plain. No marketing tone, no filler phrases, no emoji.
+Everything that goes into git is in English: code, comments, commit messages, PR and issue text, OpenSpec files, this file. Keep it short and plain. No marketing tone, no filler phrases, no emoji. This includes PR descriptions and generated-by footers.
 
 ## Stack
 
@@ -21,6 +21,7 @@ C# on .NET 10, Spectre.Console for the terminal UI. Must work on Windows (PowerS
 - Milestone is a release. Feature is a parent issue, PBI is a sub-issue (one per OpenSpec change), Task is a sub-issue of a PBI (one Task is one PR).
 - Issue type is set by the labels `type:feature`, `type:pbi` and `type:task`.
 - Each PBI and Task body links to its OpenSpec change. `tasks.md` of a change lists the Task issue numbers.
+- `/next-task` picks the next open Task whose blockers are closed, implements it on a `task/<issue>-<slug>` branch, gets a review from another model and opens the PR. Settings are in `.claude/next-task.json`.
 
 ## Branches and pull requests
 
