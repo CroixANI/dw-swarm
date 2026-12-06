@@ -8,7 +8,7 @@ Everything that goes into git is in English: code, comments, commit messages, PR
 
 ## Stack
 
-C# on .NET 10, Spectre.Console for the terminal UI. Must work on Windows (PowerShell) and macOS. Trackers and forges are reached through the `gh` and `az` CLIs only. The program stores no secrets.
+C# on .NET 10, Spectre.Console for the terminal UI. Must work on Windows (PowerShell), macOS and Linux. Trackers and forges are reached through the `gh` and `az` CLIs only. The program stores no secrets.
 
 ## Specs and planning
 
