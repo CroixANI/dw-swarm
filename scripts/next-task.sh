@@ -8,34 +8,48 @@ set -euo pipefail
 
 usage() { sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 target=
-case "${1:-}" in
-  "") ;;
-  -h|--help) usage ;;
-  *) [[ "$1" =~ ^[0-9]+$ ]] && [ $# -eq 1 ] && target=$1 || usage ;;
-esac
+if [ $# -gt 1 ]; then usage; fi
+if [ $# -eq 1 ]; then
+  case "$1" in -h|--help) usage ;; esac
+  [[ "$1" =~ ^[1-9][0-9]*$ ]] || usage
+  target=$1
+fi
 
-issues=$(gh issue list --state open --label type:task --limit 200 --json number,title,body,milestone,blockedBy)
-prs=$(gh pr list --state open --limit 200 --json number,headRefName,body)
-branches=$(git ls-remote --heads origin 'task/*' | sed 's#.*refs/heads/##' | jq -R . | jq -s .)
+limit=200
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
 
-jq -n --argjson issues "$issues" --argjson prs "$prs" --argjson br "$branches" --arg target "$target" '
-  def slug: ascii_downcase | gsub("[^a-z0-9]+"; "-") | gsub("^-+|-+$"; "") | .[0:40] | gsub("-+$"; "");
+gh issue list --state open --label type:task --limit "$limit" --json number,title,body,milestone,blockedBy > "$tmp/issues.json"
+gh pr list --state open --limit "$limit" --json number,headRefName,body > "$tmp/prs.json"
+git ls-remote --heads origin 'task/*' | sed 's#.*refs/heads/##' | jq -R . | jq -s . > "$tmp/branches.json"
+
+for f in issues prs; do
+  if [ "$(jq length "$tmp/$f.json")" -ge "$limit" ]; then
+    echo "$f: $limit or more open items; the list may be incomplete" >&2; exit 4
+  fi
+done
+
+jq -n --slurpfile issues "$tmp/issues.json" --slurpfile prs "$tmp/prs.json" --slurpfile br "$tmp/branches.json" \
+  --arg target "$target" '
+  $issues[0] as $issues | $prs[0] as $prs | $br[0] as $br
+  | def slug: ascii_downcase | gsub("[^a-z0-9]+"; "-") | gsub("^-+|-+$"; "") | .[0:40] | gsub("-+$"; "");
   def change: ((.body // "") | capture("openspec/changes/(?<c>[a-z0-9-]+)") | .c) // null;
   def started($n):
     any($br[]; startswith("task/\($n)-"))
-    or any($prs[]; ((.body // "") | test("(?i)closes\\s+#\($n)\\b")) or (.headRefName | startswith("task/\($n)-")));
+    or any($prs[]; ((.body // "") | test("(?i)\\bcloses\\s+#\($n)\\b")) or (.headRefName | startswith("task/\($n)-")));
   ($issues | map({
       number, title,
       change: change,
       branch: "task/\(.number)-\(.title | slug)",
-      milestone_no: (.milestone.number // 999),
-      open_blockers: [.blockedBy.nodes[] | select(.state == "OPEN") | .number],
+      has_milestone: (.milestone != null),
+      milestone_no: (.milestone.number // 0),
+      open_blockers: [(.blockedBy.nodes // [])[] | select(.state == "OPEN") | .number],
       started: started(.number)
     })) as $tasks
-  | ($tasks | map(select(.open_blockers == [] and (.started | not))) | sort_by([.milestone_no, .number])) as $ready
+  | ($tasks | map(select(.open_blockers == [] and (.started | not))) | sort_by([(.has_milestone | not), .milestone_no, .number])) as $ready
   | ($ready | map(select($target == "" or (.number | tostring) == $target))[0]) as $next
   | {
-      next: ($next | if . == null then null else del(.milestone_no, .started, .open_blockers) end),
+      next: ($next | if . == null then null else del(.has_milestone, .milestone_no, .started, .open_blockers) end),
       ready: ($ready | map(.number)),
       started: ($tasks | map(select(.started) | {number, title})),
       blocked: ($tasks | map(select(.open_blockers != [] and (.started | not)) | {number, title, open_blockers}))

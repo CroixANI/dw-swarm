@@ -7,10 +7,13 @@ if ! [[ "${1:-}" =~ ^[0-9]+$ && -f "${2:-}" ]]; then sed -n '2,3p' "$0" | sed 's
 n=$1; file=$2
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
+rc=0
 awk -v n="$n" '
-  /^## / { insec = ($0 ~ ("\\(#" n "\\)[ \t]*$")); if (insec) found = 1 }
-  insec && /^- \[ \] / { sub(/^- \[ \] /, "- [x] ") }
+  /^## / { insec = ($0 ~ ("\\(#" n "\\)[ \t\r]*$")); if (insec) found = 1 }
+  insec && /^[ \t]*- \[ \] / { sub(/- \[ \] /, "- [x] ") }
   { print }
   END { if (!found) exit 3 }
-' "$file" > "$tmp" || { echo "no section for #$n in $file" >&2; exit 3; }
+' "$file" > "$tmp" || rc=$?
+if [ "$rc" -eq 3 ]; then echo "no section for #$n in $file" >&2; exit 3; fi
+[ "$rc" -eq 0 ] || exit "$rc"
 cat "$tmp" > "$file"

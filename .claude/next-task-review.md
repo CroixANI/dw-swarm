@@ -8,7 +8,7 @@ Check, in this order:
 3. Tests cover the behavior and the failure cases. Flag tests that cannot fail.
 4. Size and structure: at most 15 changed files and about 400 changed lines, small files, no unrelated edits.
 5. Writing: English, short and plain, no filler, no em dashes, no emoji, no private or work-specific details.
-6. Run the project checks if they exist (`openspec validate --all --strict`, `dotnet build`, `dotnet test`).
+6. Run the checks listed in `.claude/next-task.json` whose `if_glob`, if any, matches a file in the repository root.
 
 Report: findings most severe first. For each: file and line, what is wrong, a concrete fix, and a severity of blocker, major or nit. Only real problems. Do not ask for work that belongs to other Tasks of the change. End with one line: `verdict: approve` or `verdict: changes requested`.
 

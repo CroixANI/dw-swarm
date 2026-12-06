@@ -4,7 +4,7 @@ Rules for coding agents and humans working in this repository. See README.md for
 
 ## Language
 
-Everything that goes into git is in English: code, comments, commit messages, PR and issue text, OpenSpec files, this file. Keep it short and plain. No marketing tone, no filler phrases, no emoji.
+Everything that goes into git is in English: code, comments, commit messages, PR and issue text, OpenSpec files, this file. Keep it short and plain. No marketing tone, no filler phrases, no emoji. This includes PR descriptions and generated-by footers.
 
 ## Stack
 
