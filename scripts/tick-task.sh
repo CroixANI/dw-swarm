@@ -3,7 +3,7 @@
 #   scripts/tick-task.sh <issue> <tasks.md>
 set -euo pipefail
 
-if ! [[ "${1:-}" =~ ^[0-9]+$ && -f "${2:-}" ]]; then sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//'; exit 2; fi
+if [ $# -ne 2 ] || ! [[ "$1" =~ ^[1-9][0-9]*$ && -f "$2" ]]; then sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//'; exit 2; fi
 n=$1; file=$2
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT

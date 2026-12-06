@@ -24,7 +24,9 @@ gh pr list --state open --limit "$limit" --json number,headRefName,body > "$tmp/
 git ls-remote --heads origin 'task/*' | sed 's#.*refs/heads/##' | jq -R . | jq -s . > "$tmp/branches.json"
 
 for f in issues prs; do
-  if [ "$(jq length "$tmp/$f.json")" -ge "$limit" ]; then
+  count=$(jq length "$tmp/$f.json")
+  count=${count%$'\r'}
+  if [ "$count" -ge "$limit" ]; then
     echo "$f: $limit or more open items; the list may be incomplete" >&2; exit 4
   fi
 done
