@@ -1,0 +1,17 @@
+# Local working notes, not published
+docs/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.nupkg
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
