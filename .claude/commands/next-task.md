@@ -47,4 +47,5 @@ Up to `max_review_rounds` rounds. Do not skip the review. Each round is a new th
 
 - `scripts/tick-task.sh <number> openspec/changes/<change>/tasks.md`, then `openspec validate --all --strict`. Commit as `chore: mark task #<number> done`, push.
 - Open a PR against main. Title: the Conventional Commits subject. Body: two to four sentences on what changed, `Closes #<number>`, and one line per review round with findings fixed and rejected. Use `pull_request_create`, which links the PR itself. If it is not available, use `gh pr create` and then `link_pull_request` if it is available. The body has no emoji and no generated-by footer.
+- If no `- [ ]` is left in `openspec/changes/<change>/tasks.md`, this was the last Task of the change. Tell the user that the change can be archived with `/openspec-archive-change <change>` in a separate PR once this one is merged. Do not archive in this PR.
 - Do not merge. Tell the user the PR URL and anything left unresolved.
