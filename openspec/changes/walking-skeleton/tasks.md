@@ -5,9 +5,9 @@
 
 ## 2. Process runner (#8)
 
-- [ ] 2.1 Add `IProcessRunner` with a real implementation: `ArgumentList`, stdin, concurrent stdout and stderr, exit code, cancellation
-- [ ] 2.2 Resolve executables on Windows: prefer `.exe`, fail with a clear message when only a `.cmd` or `.bat` shim exists
-- [ ] 2.3 Add a test fake that returns recorded output
+- [x] 2.1 Add `IProcessRunner` with a real implementation: `ArgumentList`, stdin, concurrent stdout and stderr, exit code, cancellation
+- [x] 2.2 Resolve executables on Windows: prefer `.exe`, fail with a clear message when only a `.cmd` or `.bat` shim exists
+- [x] 2.3 Add a test fake that returns recorded output
 
 ## 3. Directories and machine config (#9)
 
