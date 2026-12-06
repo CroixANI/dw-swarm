@@ -84,6 +84,10 @@ The system SHALL use the task title as the commit subject and the PR title. The 
 - **WHEN** the task title is `feat: add config loader`
 - **THEN** the commit subject and the PR title are `feat: add config loader`
 
+#### Scenario: Implementer committed
+- **WHEN** `HEAD` is ahead of the base commit when the publish step starts
+- **THEN** the system resets softly to the base commit and creates one commit with the task title
+
 ### Requirement: Pull request
 
 The system SHALL push the branch and open a PR against the default branch through `gh`, with `Closes #<issue>` in the body.

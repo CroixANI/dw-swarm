@@ -6,7 +6,7 @@
 ## 2. Process runner
 
 - [ ] 2.1 Add `IProcessRunner` with a real implementation: `ArgumentList`, stdin, concurrent stdout and stderr, exit code, cancellation
-- [ ] 2.2 Resolve `.cmd` and `.bat` shims on Windows
+- [ ] 2.2 Resolve executables on Windows: prefer `.exe`, fail with a clear message when only a `.cmd` or `.bat` shim exists
 - [ ] 2.3 Add a test fake that returns recorded output
 
 ## 3. Directories and machine config
@@ -17,7 +17,7 @@
 
 ## 4. Run state
 
-- [ ] 4.1 Add the run directory naming and the `state.json` model with the status values
+- [ ] 4.1 Add the run directory naming with a numeric suffix on collision and the `state.json` model with the status values
 - [ ] 4.2 Add the store with atomic writes and persisted failure state
 
 ## 5. GitHub client
@@ -28,13 +28,13 @@
 
 ## 6. Claude adapter
 
-- [ ] 6.1 Build the `claude -p` command from a profile, working directory, permission mode, tool list, optional schema and optional resume id
+- [ ] 6.1 Build the `claude -p` command from a profile, working directory, permission mode, `--tools` set, `--allowedTools` patterns, optional schema and optional resume id
 - [ ] 6.2 Parse the JSON result (`session_id`, `result`, `structured_output`) and classify success, error and unparseable output, with recorded fixtures
 
 ## 7. Task plan
 
 - [ ] 7.1 Add the plan model, JSON schema and parser
-- [ ] 7.2 Validate required fields, id format, path format, duplicate ids, unknown dependencies, cycles and an empty plan
+- [ ] 7.2 Validate required fields, id format, path format (non-empty list, no `.`, `..` or backslash), duplicate ids, unknown dependencies, cycles and an empty plan
 
 ## 8. Lead step
 
@@ -59,12 +59,12 @@
 
 ## 12. Publish step
 
-- [ ] 12.1 Reject an empty changed set, commit with the task title, push
+- [ ] 12.1 Reject an empty changed set, soft-reset to the base if `HEAD` moved, commit with the task title, push
 - [ ] 12.2 Open the PR with `Closes #<issue>` and keep state on push or PR failure
 
 ## 13. Run workflow
 
-- [ ] 13.1 Orchestrate config load, run directory, issue read, Lead step and task selection in `Dws.Core`
+- [ ] 13.1 Orchestrate git repository check (resolve the root), config load, run directory, issue read, Lead step and task selection in `Dws.Core`
 - [ ] 13.2 Orchestrate implementer and publish steps and persist each state transition
 
 ## 14. Run command

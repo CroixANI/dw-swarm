@@ -30,10 +30,18 @@ A task `id` SHALL match `^[a-z0-9][a-z0-9-]*$`.
 
 ### Requirement: Declared paths format
 
-Each entry in `paths` SHALL be a repository-relative path with `/` separators, without `..` segments and not absolute.
+`paths` SHALL have at least one entry. Each entry SHALL be a non-empty repository-relative path with `/` separators, without `.` or `..` segments and not absolute.
 
 #### Scenario: Parent segment
 - **WHEN** a task path is `../outside`
+- **THEN** the system rejects the plan
+
+#### Scenario: Empty list
+- **WHEN** a task has `paths` equal to `[]`
+- **THEN** the system rejects the plan
+
+#### Scenario: Backslash
+- **WHEN** a task path is `src\Cli`
 - **THEN** the system rejects the plan
 
 #### Scenario: Absolute path
@@ -62,11 +70,15 @@ The system SHALL reject a plan that has no tasks, duplicate task ids, a `depends
 
 ### Requirement: Invalid plan retry
 
-When the plan is rejected, the system SHALL resume the Lead session once with the validation errors and the same schema. Output that cannot be parsed counts as a rejected plan.
+When the plan is rejected and the Lead result has a `session_id`, the system SHALL resume that session once with the validation errors and the same schema. A result with valid JSON but a missing or malformed `structured_output` counts as a rejected plan.
 
 #### Scenario: Second attempt succeeds
 - **WHEN** the first plan is invalid and the second is valid
 - **THEN** the system continues with the second plan
+
+#### Scenario: No session to resume
+- **WHEN** the Lead output is not valid JSON, or the result reports an error and has no `session_id`
+- **THEN** the system exits with a non-zero code and prints the output
 
 #### Scenario: Second attempt fails
 - **WHEN** the Lead returns an invalid plan twice

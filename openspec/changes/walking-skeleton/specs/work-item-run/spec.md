@@ -18,7 +18,7 @@ The system SHALL provide `dws run <issue>`, where `<issue>` is a GitHub issue nu
 
 #### Scenario: Not a git repository
 - **WHEN** the current directory is not inside a git repository
-- **THEN** the system exits with a non-zero code before calling `gh`
+- **THEN** the system exits with a non-zero code before calling `gh` and before creating a run directory
 
 ### Requirement: Plan approval
 
@@ -30,7 +30,7 @@ After a valid plan is produced, the system SHALL print the tasks and ask the use
 
 #### Scenario: Declined
 - **WHEN** the user answers no
-- **THEN** the system exits with code 0 without creating a worktree
+- **THEN** the system sets the state status to `declined` and exits with code 0 without creating a worktree
 
 ### Requirement: First task only
 
@@ -56,9 +56,13 @@ The system SHALL create one directory per run, named `<UTC timestamp>-<issue>` w
 - **WHEN** the user runs `dws run 12` twice
 - **THEN** two separate run directories exist
 
+#### Scenario: Same second
+- **WHEN** a run directory with the computed name already exists
+- **THEN** the system appends `-2`, `-3` and so on until the name is free
+
 ### Requirement: State content
 
-`state.json` SHALL hold `run_id`, `issue`, `status`, `task_id`, `worktree_path`, `branch`, `pr_url` and `error`. The status SHALL be one of `planning`, `awaiting_approval`, `implementing`, `publishing`, `done` and `failed`.
+`state.json` SHALL hold `run_id`, `issue`, `status`, `task_id`, `worktree_path`, `branch`, `pr_url` and `error`. The status SHALL be one of `planning`, `awaiting_approval`, `declined`, `implementing`, `publishing`, `done` and `failed`.
 
 #### Scenario: Failure after commit
 - **WHEN** the push fails after the commit succeeded
