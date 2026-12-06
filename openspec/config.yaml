@@ -1,32 +1,31 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+# Project context. Only constraints that cannot be inferred from the code.
+context: |
+  dw-swarm (`dws`) is a local console tool. A lead agent splits a work item
+  into non-overlapping tasks, runs each in a headless coding agent (Claude
+  Code first) and opens one small pull request per task.
+  Stack: C# on .NET 10, Spectre.Console. Windows (PowerShell) and macOS.
+  Principles:
+  - Simplicity over completeness. The walking skeleton comes first.
+  - A deterministic engine owns the loop, state and git. LLMs are called only
+    at decision points.
+  - No sandbox. Agents run with the user's own rights and settings.
+  - Trackers and forges are reached through the `gh` and `az` CLIs. The
+    program stores no secrets.
+  - The repository is public. No work-specific details. Product configs live
+    in ~/.config/dw-swarm, never in git.
+  Specs under openspec/specs describe behavior that already exists. Planned
+  behavior lives in openspec/changes until it is implemented and archived.
+  Write all artifacts in English, short and plain.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+# Per-artifact rules.
+rules:
+  proposal:
+    - State what is out of scope.
+  design:
+    - Record only decisions that are not obvious from the code. List open questions separately.
+  tasks:
+    - Each "## N. Title" section is one pull request, at most 15 files and about 400 changed lines.
+    - Once GitHub issues exist, the section heading ends with the Task issue number, for example "## 2. Load machine config (#14)".
+    - Order sections so that each one builds and passes tests on its own.
