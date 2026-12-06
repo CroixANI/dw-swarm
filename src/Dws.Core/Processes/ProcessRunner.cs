@@ -114,5 +114,9 @@ public sealed class ProcessRunner : IProcessRunner
         {
             // Could not kill; the wait below still ends when the process does.
         }
+        catch (AggregateException)
+        {
+            // Some child in the tree could not be killed. Must not escape into the token source.
+        }
     }
 }

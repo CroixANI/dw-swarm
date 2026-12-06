@@ -49,7 +49,7 @@ public class ProcessRunnerTests
         var text = "first\n" + new string('x', 50_000) + "\n\u00e9\u4e2d\n";
 
         var result = await _runner.RunAsync(
-            Script("cat", "[Console]::In.ReadToEnd() | Write-Host -NoNewline", text));
+            Script("cat", "$o = [Console]::OpenStandardOutput(); [Console]::OpenStandardInput().CopyTo($o); $o.Flush()", text));
 
         Assert.Equal(0, result.ExitCode);
         Assert.Equal(text, result.StdOut.Replace("\r\n", "\n"));
