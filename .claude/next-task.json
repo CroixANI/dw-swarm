@@ -1,0 +1,13 @@
+{
+  "reviewer": {
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "options": { "thought_level": "high" }
+  },
+  "max_review_rounds": 2,
+  "checks": [
+    { "run": "openspec validate --all --strict" },
+    { "run": "dotnet build --nologo", "if_glob": "*.sln*" },
+    { "run": "dotnet test --nologo", "if_glob": "*.sln*" }
+  ]
+}
