@@ -5,7 +5,7 @@ context: |
   dw-swarm (`dws`) is a local console tool. A lead agent splits a work item
   into non-overlapping tasks, runs each in a headless coding agent (Claude
   Code first) and opens one small pull request per task.
-  Stack: C# on .NET 10, Spectre.Console. Windows (PowerShell) and macOS.
+  Stack: C# on .NET 10, Spectre.Console. Windows (PowerShell), macOS and Linux.
   Principles:
   - Simplicity over completeness. The walking skeleton comes first.
   - A deterministic engine owns the loop, state and git. LLMs are called only
